@@ -4,8 +4,6 @@ import ArtificialCPUUsage
 import MiSArchFailureConfig
 import PubSubDeterioration
 import ServiceInvocationDeterioration
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -19,6 +17,8 @@ import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.awaitBodilessEntity
 import org.springframework.web.reactive.function.client.awaitBody
+import tools.jackson.core.type.TypeReference
+import tools.jackson.databind.ObjectMapper
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap

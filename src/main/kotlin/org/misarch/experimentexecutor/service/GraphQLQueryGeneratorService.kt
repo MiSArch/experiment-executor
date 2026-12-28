@@ -211,11 +211,26 @@ class GraphQLQueryGeneratorService(
         schema: Map<String, Any>,
     ): String =
         when {
-            type["kind"] == "NON_NULL" -> getDefaultValue(name, type["ofType"] as Map<String, Any>, schema)
-            type["name"] == "Int" -> if (name == "first") "10" else "0"
-            type["name"] == "Float" -> "1.0"
-            type["name"] == "String" -> "\"example\""
-            type["name"] == "Boolean" -> "true"
+            type["kind"] == "NON_NULL" -> {
+                getDefaultValue(name, type["ofType"] as Map<String, Any>, schema)
+            }
+
+            type["name"] == "Int" -> {
+                if (name == "first") "10" else "0"
+            }
+
+            type["name"] == "Float" -> {
+                "1.0"
+            }
+
+            type["name"] == "String" -> {
+                "\"example\""
+            }
+
+            type["name"] == "Boolean" -> {
+                "true"
+            }
+
             type["kind"] == "ENUM" -> {
                 val enumType = (schema["data"] as Map<*, *>)["__schema"] as Map<*, *>
                 val types = enumType["types"] as List<Map<String, Any>>
@@ -240,6 +255,8 @@ class GraphQLQueryGeneratorService(
                     }?.let { "{ $it }" } ?: "{}"
             }
 
-            else -> "\"UUID\""
+            else -> {
+                "\"UUID\""
+            }
         }
 }
