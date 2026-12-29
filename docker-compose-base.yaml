@@ -3,7 +3,7 @@ services:
     restart: unless-stopped
     healthcheck:
       test: >
-        curl -f -X GET http://localhost:8080/health || exit 1
+        curl -f -X GET http://localhost:8888/actuator/health || exit 1
       interval: 1s
       timeout: 10s
       retries: 20

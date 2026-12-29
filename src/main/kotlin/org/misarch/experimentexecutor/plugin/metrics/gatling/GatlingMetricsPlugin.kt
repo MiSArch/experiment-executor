@@ -1,6 +1,5 @@
 package org.misarch.experimentexecutor.plugin.metrics.gatling
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.misarch.experimentexecutor.config.GATLING_RESPONSE_TIME_STATS_FILENAME
 import org.misarch.experimentexecutor.plugin.metrics.MetricPluginInterface
@@ -8,6 +7,7 @@ import org.misarch.experimentexecutor.plugin.metrics.gatling.model.GatlingStats
 import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.awaitBodilessEntity
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 import java.time.Instant
 import java.time.temporal.ChronoUnit

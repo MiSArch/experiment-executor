@@ -1,6 +1,5 @@
 package org.misarch.experimentexecutor.plugin.metrics.prometheus
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.reactor.awaitSingle
 import org.misarch.experimentexecutor.config.MISARCH_SERVICES
@@ -8,6 +7,7 @@ import org.misarch.experimentexecutor.plugin.metrics.MetricPluginInterface
 import org.misarch.experimentexecutor.plugin.metrics.prometheus.model.PrometheusResponse
 import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.client.WebClient
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 import java.net.URI
 import java.net.URLEncoder

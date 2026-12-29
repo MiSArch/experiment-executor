@@ -12,7 +12,7 @@ jobs:
     name: Update infrastructure-docker submodule
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: "misarch/infrastructure-docker"
           submodules: true
@@ -20,7 +20,7 @@ jobs:
         run: |
           cd experiment-executor
           git checkout ${{ github.sha }}
-      - uses: peter-evans/create-pull-request@v6
+      - uses: peter-evans/create-pull-request@v8
         with:
           commit-message: Update experiment-executor submodule
           branch: update/experiment-executor

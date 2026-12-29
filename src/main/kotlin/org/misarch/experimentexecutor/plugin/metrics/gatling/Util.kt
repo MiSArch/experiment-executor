@@ -1,8 +1,8 @@
 package org.misarch.experimentexecutor.plugin.metrics.gatling
 
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.ObjectMapper
 import org.misarch.experimentexecutor.plugin.metrics.gatling.model.GatlingStats
+import tools.jackson.core.type.TypeReference
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 import kotlin.collections.component1
 import kotlin.collections.component2

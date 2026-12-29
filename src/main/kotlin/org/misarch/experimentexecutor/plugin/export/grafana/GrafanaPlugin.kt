@@ -1,6 +1,5 @@
 package org.misarch.experimentexecutor.plugin.export.grafana
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.reactor.awaitSingle
 import org.jsoup.Jsoup
@@ -18,6 +17,7 @@ import org.springframework.http.MediaType
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.awaitBodilessEntity
 import reactor.core.publisher.Mono
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 import java.time.Instant
 import java.util.UUID

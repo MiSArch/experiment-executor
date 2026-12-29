@@ -1,6 +1,5 @@
 package org.misarch.experimentexecutor.service
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.misarch.experimentexecutor.config.CHAOSTOOLKIT_FILENAME
 import org.misarch.experimentexecutor.config.EXECUTION_FILENAME
@@ -9,6 +8,7 @@ import org.misarch.experimentexecutor.controller.experiment.model.EncodedFileDTO
 import org.misarch.experimentexecutor.model.ExperimentConfig
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 import java.util.UUID
 import kotlin.io.encoding.Base64
@@ -165,12 +165,14 @@ class ExperimentConfigService(
                 file.isFile &&
                     (
                         file.name.endsWith(".csv") ||
-                            file.name.endsWith(".kt") &&
-                            dtoFileNames.none {
-                                file.name.startsWith(
-                                    file.name,
-                                )
-                            }
+                            (
+                                file.name.endsWith(".kt") &&
+                                    dtoFileNames.none {
+                                        file.name.startsWith(
+                                            file.name,
+                                        )
+                                    }
+                            )
                     )
             }?.forEach { it.delete() }
 

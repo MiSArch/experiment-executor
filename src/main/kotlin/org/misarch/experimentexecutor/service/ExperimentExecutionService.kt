@@ -47,7 +47,7 @@ class ExperimentExecutionService(
         client: String,
     ) {
         logger.info { "Registering client: $client for testUUID: $testUUID and testVersion: $testVersion" }
-        registeredClients["$testUUID:$testVersion"] = registeredClients.getOrDefault("$testUUID:$testVersion", emptyList()) + client
+        registeredClients.merge("$testUUID:$testVersion", listOf(client)) { registered, new -> registered + new }
     }
 
     suspend fun executeStoredExperiment(

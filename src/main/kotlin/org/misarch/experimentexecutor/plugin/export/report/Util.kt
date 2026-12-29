@@ -1,12 +1,12 @@
 package org.misarch.experimentexecutor.plugin.export.report
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import kotlinx.coroutines.delay
 import org.misarch.experimentexecutor.config.GATLING_RESPONSE_TIME_STATS_FILENAME
 import org.misarch.experimentexecutor.model.Goal
 import org.misarch.experimentexecutor.plugin.export.report.model.GoalViolation
 import org.misarch.experimentexecutor.plugin.metrics.gatling.model.GatlingStats
 import org.misarch.experimentexecutor.plugin.metrics.gatling.parseGatlingResponseTimeStats
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 
 suspend fun checkGoalViolations(

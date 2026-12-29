@@ -2,7 +2,6 @@ package org.misarch.experimentexecutor.service
 
 import MiSArchFailureConfig
 import com.fasterxml.jackson.annotation.JsonInclude
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.misarch.experimentexecutor.config.CHAOSTOOLKIT_FILENAME
 import org.misarch.experimentexecutor.config.EXECUTION_FILENAME
@@ -23,11 +22,18 @@ import org.misarch.experimentexecutor.service.builders.buildExperimentConfig
 import org.misarch.experimentexecutor.service.builders.buildMisarchExperimentConfig
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
+import tools.jackson.module.kotlin.jacksonMapperBuilder
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.io.File
 import java.util.UUID
 import kotlin.collections.forEach
 
 private val logger = KotlinLogging.logger {}
+
+private val nonNullMapper =
+    jacksonMapperBuilder()
+        .changeDefaultPropertyInclusion { it.withValueInclusion(JsonInclude.Include.NON_NULL) }
+        .build()
 
 @Service
 class ExperimentGeneratorService(
@@ -199,7 +205,7 @@ class ExperimentGeneratorService(
         File("$experimentDir/$EXECUTION_FILENAME")
             .writeText(jacksonObjectMapper().writeValueAsString(experimentConfig))
         File("$experimentDir/$CHAOSTOOLKIT_FILENAME")
-            .writeText(jacksonObjectMapper().setSerializationInclusion(JsonInclude.Include.NON_NULL).writeValueAsString(chaosToolkitConfig))
+            .writeText(nonNullMapper.writeValueAsString(chaosToolkitConfig))
         File("$experimentDir/$MISARCH_EXPERIMENT_CONFIG_FILENAME")
             .writeText(jacksonObjectMapper().writeValueAsString(misarchExperimentConfig))
         gatlingConfigs.forEach { config ->

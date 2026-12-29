@@ -1,10 +1,10 @@
-FROM gradle:jdk21
+FROM gradle:9.9.4-jdk21
 WORKDIR /home/gradle/app
 ADD . .
 ARG module
 RUN gradle clean build
 
-FROM eclipse-temurin:21
+FROM eclipse-temurin:21-jre
 ARG module
 WORKDIR /home/java
 COPY --from=0 /home/gradle/app/build/libs/*.jar app.jar
